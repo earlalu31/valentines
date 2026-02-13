@@ -7,62 +7,62 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="background-gradient"></div>
+    
     <!-- Step 1: Welcome -->
     <div id="step1" class="step active">
         <div class="container">
-            <h1>Hey Gorgeous Girlfriend of Mine! 💕</h1>
-            <p>I have a super duper important question for you!<br>
-            Ready for some fun? 😄</p>
-            <button class="next-btn" data-next="step2">Let's Go! 🌟</button>
+            <div class="step-header"></div>
+            <h1>hi lover</h1>
+            <p class="subtitle">I have a question for you, but before that...</p>
+            <button class="btn btn-modern" onclick="goToStep('step2')">Continue</button>
         </div>
     </div>
 
     <!-- Step 2: Memory/Compliment -->
     <div id="step2" class="step">
         <div class="container">
-            <h1>Remember This Goofy Moment? 📸</h1>
-            <p>One of our silliest memories!<br>
-            You make me laugh every day with your awesomeness. 😂</p>
+            <div class="step-header"></div>
             <div class="images">
-                <img src="your-photo1.jpg" alt="Memory Photo" class="photo">
+                <img src="valentine1.jfif" alt="Memory Photo" class="photo">
             </div>
-            <button class="next-btn" data-next="step3">Continue 💖</button>
+            <h1>do you remember this?</h1>
+            <p class="subtitle">the day we became official</p>
+            <button class="btn btn-modern" onclick="goToStep('step3')">Next</button>
         </div>
     </div>
 
     <!-- Step 3: Another Compliment -->
     <div id="step3" class="step">
         <div class="container">
-            <h1>Why You're the Best Girlfriend Ever ✨</h1>
-            <p>Your smile is brighter than a thousand suns,<br>
-            Your kindness is epic,<br>
-            And life without you? No way, Jose! 🚀</p>
+            <div class="step-header"></div>
             <div class="images">
-                <img src="your-photo2.jpg" alt="Another Photo" class="photo">
+                <img src="valentine2.jfif" alt="Another Photo" class="photo">
             </div>
-            <button class="next-btn" data-next="step4">One More Thing... 💕</button>
+            <h1>and ever since that day</h1>
+            <p class="subtitle">everything just felt more right</p>
+            <button class="btn btn-modern" onclick="goToStep('step4')">lastly</button>
         </div>
     </div>
 
     <!-- Step 4: The Question -->
     <div id="step4" class="step">
         <div class="container">
-            <h1>Will You Be My Valentine Again This Year? 💕</h1>
-            <p>Roses are red, violets are blue,<br>
-            You're my girlfriend, so say yes to being my valentine too! 🌹💙</p>
+            <div class="step-header"></div>
+            <h1>the big question</h1>
+            <p class="subtitle">will you be my valentine?</p>
             <div class="buttons">
-                <button id="yes">Yes! ❤️</button>
-                <button id="no">Yes, but let's make it extra fun! 😜</button>
+                <button id="yes" class="btn btn-primary">Yes</button>
+                <button id="no" class="btn btn-secondary">No</button>
             </div>
             <div id="response"></div>
         </div>
     </div>
 
-    <div class="hearts">
-        <div class="heart">❤️</div>
-        <div class="heart">💖</div>
-        <div class="heart">💕</div>
-        <div class="heart">💗</div>
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
     <script src="script.js"></script>
 </body>

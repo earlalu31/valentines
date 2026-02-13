@@ -1,62 +1,80 @@
-// Step navigation
-document.querySelectorAll('.next-btn').forEach(button => {
-    button.addEventListener('click', function() {
-        const nextStepId = this.getAttribute('data-next');
-        showStep(nextStepId);
-    });
-});
-
-function showStep(stepId) {
+// Simple navigation function
+function goToStep(stepId) {
     // Hide all steps
-    document.querySelectorAll('.step').forEach(step => {
+    const steps = document.querySelectorAll('.step');
+    steps.forEach(step => {
         step.classList.remove('active');
     });
+    
     // Show the target step
-    document.getElementById(stepId).classList.add('active');
+    const targetStep = document.getElementById(stepId);
+    if (targetStep) {
+        targetStep.classList.add('active');
+    }
+    
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Response handlers
-document.getElementById('yes').addEventListener('click', function() {
-    const response = document.getElementById('response');
-    response.innerHTML = '<p>Yay! Happy Valentine\'s Day! I\'m so excited! 🎉💕<br>Let\'s make some amazing memories together!</p>';
-    response.classList.add('show');
-    // Add confetti effect
-    createConfetti();
+// Handle yes button
+document.addEventListener('DOMContentLoaded', function() {
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+    
+    if (yesBtn) {
+        yesBtn.addEventListener('click', function() {
+            const response = document.getElementById('response');
+            response.innerHTML = "Yeheyy! I love you lover 💖<br/>";
+            response.classList.add('show');
+            createConfetti();
+        });
+    }
+    
+    if (noBtn) {
+        noBtn.addEventListener('click', function() {
+            const response = document.getElementById('response');
+            response.innerHTML = "No is not an option!💖 mwehehehe<br/>";
+            response.classList.add('show');
+            createConfetti();
+        });
+    }
 });
 
-document.getElementById('no').addEventListener('click', function() {
-    const response = document.getElementById('response');
-    response.innerHTML = '<p>Haha, nice try! But since you\'re already my girlfriend,<br>you\'re stuck with me as your Valentine! 😜💕<br>Let\'s do something crazy fun today!</p>';
-    response.classList.add('show');
-    // Maybe a different effect, but keep confetti for fun
-    createConfetti();
-});
-
+// Create confetti effect
 function createConfetti() {
-    for (let i = 0; i < 50; i++) {
+    const confettiCount = 50;
+    const colors = ['#d4a574', '#e4c3b4', '#f0e8e2', '#c99560', '#bb8449', '#dcc9b8'];
+    
+    for (let i = 0; i < confettiCount; i++) {
         const confetti = document.createElement('div');
-        confetti.className = 'confetti';
+        const size = 6 + Math.random() * 4;
+        confetti.style.position = 'fixed';
         confetti.style.left = Math.random() * 100 + 'vw';
-        confetti.style.animationDelay = Math.random() * 2 + 's';
-        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.top = '-20px';
+        confetti.style.width = size + 'px';
+        confetti.style.height = size + 'px';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.zIndex = '999';
+        confetti.style.opacity = '0.85';
+        confetti.style.animation = `fall ${2.5 + Math.random() * 1.5}s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`;
+        confetti.style.animationDelay = Math.random() * 0.4 + 's';
+        confetti.style.filter = 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1))';
+        
         document.body.appendChild(confetti);
-        setTimeout(() => confetti.remove(), 3000);
+        
+        setTimeout(() => confetti.remove(), 4500);
     }
 }
 
-// Add confetti styles dynamically
+// Add confetti animation
 const style = document.createElement('style');
 style.textContent = `
-    .confetti {
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        top: -10px;
-        animation: fall 3s linear forwards;
-    }
     @keyframes fall {
         to {
-            transform: translateY(100vh) rotate(720deg);
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
         }
     }
 `;
